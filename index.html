@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onzan Faision — Modern Luxury Fashion</title>
+  <style>
+    /* ==================== DESIGN TOKENS & RESET ==================== */
+    :root {
+      --bg: #FAF9F6;
+      --surface: #F2EFE9;
+      --card: #FFFFFF;
+      --dark: #1A1917;
+      --muted: #6C665E;
+      --gold: #B89768;
+      --gold-dark: #94764B;
+      --nagad: #EE3F24;
+      --nagad-dark: #C82814;
+      --whatsapp: #25D366;
+      --danger: #D92D20;
+      --border: rgba(26, 25, 23, 0.1);
+      --radius: 14px;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== ANNOUNCEMENT BAR ==================== */
+    .announcement-bar {
+      background: var(--dark);
+      color: #F6F2EB;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .announcement-bar span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ==================== HEADER & NAV ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--dark);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-accent {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      transition: background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface);
+    }
+
+    .badge {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu-btn {
+      display: flex;
+    }
+
+    .mobile-drawer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 0.5rem 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-drawer a {
+      padding: 0.72rem 0.25rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 820px) {
+      .nav-links {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-dark);
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: var(--gold);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--dark);
+      color: var(--dark);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .btn-outline-light {
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      color: #fff;
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-outline-light:hover {
+      background: #fff;
+      color: var(--dark);
+    }
+
+    .btn-sm {
+      padding: 0.56rem 0.75rem;
+      font-size: 0.76rem;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background-color: #24211D;
+      background-image:
+        linear-gradient(to right, rgba(20, 18, 15, 0.82) 0%, rgba(20, 18, 15, 0.45) 55%, rgba(20, 18, 15, 0.25) 100%),
+        url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      padding: 4.5rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        min-height: 540px;
+      }
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.1rem, 5.2vw, 3.85rem);
+      line-height: 1.12;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero p {
+      color: #EAE5DC;
+      font-size: 0.98rem;
+      margin-bottom: 1.85rem;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* ==================== TRUST BAR ==================== */
+    .trust-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--dark);
+    }
+
+    .trust-item span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* ==================== SHOP SECTION ==================== */
+    section.section {
+      padding: 3.75rem 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-head h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Controls: Search, Filter Pills, Sort */
+    .shop-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.85rem;
+    }
+
+    @media (min-width: 820px) {
+      .shop-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-sort-row {
+      display: flex;
+      gap: 0.65rem;
+      flex: 1;
+      max-width: 520px;
+    }
+
+    .search-input, .sort-select {
+      padding: 0.68rem 0.95rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--dark);
+      font-size: 0.85rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-input:focus, .sort-select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--dark);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .filter-btn.active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #fff;
+    }
+
+    /* Product Grid: 2 Columns Mobile, 4 Desktop */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 680px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.4rem;
+      }
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, #ECE7DE 0%, #DDD6C8 100%);
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.45s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.06);
+    }
+
+    .product-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-family: Georgia, serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: linear-gradient(135deg, #ECE7DE 0%, #DDD6C8 100%);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(26, 25, 23, 0.88);
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .product-badge.sale {
+      background: var(--nagad);
+    }
+
+    .wish-toggle {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease;
+    }
+
+    .wish-toggle:active {
+      transform: scale(0.9);
+    }
+
+    .wish-toggle.saved {
+      color: var(--nagad);
+    }
+
+    .product-body {
+      padding: 0.85rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 680px) {
+      .product-body {
+        padding: 1rem;
+      }
+    }
+
+    .product-cat {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-family: Georgia, serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 0.15rem;
+      color: var(--dark);
+    }
+
+    @media (min-width: 680px) {
+      .product-title {
+        font-size: 1.02rem;
+      }
+    }
+
+    .rating-row {
+      font-size: 0.74rem;
+      color: #D99B26;
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .rating-row span {
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .price-now {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .price-old {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+
+    /* ==================== OFFERS BANNER ==================== */
+    .offer-banner {
+      background: linear-gradient(120deg, #1E1C19 0%, #332B22 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(184, 151, 104, 0.35);
+    }
+
+    .offer-code {
+      display: inline-block;
+      margin: 0.85rem 0;
+      padding: 0.45rem 1.25rem;
+      border-radius: 999px;
+      border: 1.5px dashed var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 1.05rem;
+    }
+
+    /* ==================== REVIEWS & NEWSLETTER ==================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .newsletter-box {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-width: 460px;
+      margin: 1.25rem auto 0;
+    }
+
+    @media (min-width: 520px) {
+      .newsletter-form {
+        flex-direction: row;
+      }
+    }
+
+    /* ==================== CONTACT SECTION ==================== */
+    .contact-section {
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 820px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--dark);
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--dark);
+      font-size: 0.88rem;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--dark);
+      color: #D7D2C8;
+      padding: 2.75rem 0 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+
+    .footer-links button {
+      color: #D7D2C8;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a:hover, .footer-links button:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 1.15rem;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #9A958C;
+    }
+
+    /* ==================== DRAWER & MODALS ==================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem;
+    }
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg);
+      z-index: 55;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header, .modal-header {
+      padding: 0.95rem 1.2rem;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .drawer-footer {
+      padding: 1rem 1.15rem;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--dark);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .modal-card {
+      background: var(--bg);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+    }
+
+    .cart-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .cart-thumb {
+      width: 60px;
+      height: 74px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .cart-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.45rem;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .qty-box button {
+      width: 26px;
+      height: 26px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .qty-box span {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Quick View */
+    .qv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 600px) {
+      .qv-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .qv-img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .size-row {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .size-btn {
+      min-width: 42px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .size-btn.active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #fff;
+    }
+
+    /* Checkout & Nagad */
+    .checkout-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 500px) {
+      .radio-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .nagad-box {
+      background: linear-gradient(135deg, #FFF5F2 0%, #FFEAE4 100%);
+      border: 2px solid rgba(238, 63, 36, 0.35);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .nagad-number-card {
+      background: #fff;
+      border: 1px solid rgba(238, 63, 36, 0.25);
+      border-radius: 10px;
+      padding: 0.68rem 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin: 0.6rem 0;
+    }
+
+    .nagad-number {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--nagad-dark);
+    }
+
+    .btn-nagad {
+      background: var(--nagad);
+      color: #fff;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.32rem;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--dark);
+      padding-top: 0.5rem;
+      margin-top: 0.45rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .feedback {
+      margin-top: 0.65rem;
+      padding: 0.62rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .feedback-ok {
+      background: #E8F8EE;
+      color: #166534;
+    }
+
+    .feedback-err {
+      background: #FEECEE;
+      color: #B42318;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: var(--dark);
+      color: #fff;
+      padding: 0.68rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ANNOUNCEMENT BAR ==================== -->
+  <div class="announcement-bar">
+    ঈদ ও নতুন কালেকশন অফার! সারা দেশে দ্রুত ডেলিভারি • নগদ পেমেন্ট গ্রহণযোগ্য • কোড: <span>ONZAN10</span> (১০% ছাড়)
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">O</span>
+        <span class="serif">Onzan <span class="brand-accent">Faision</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#shop" data-scroll-shop>Shop</a>
+        <a href="#categories" data-scroll-shop>Categories</a>
+        <a href="#offers">Offers</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="openWishlistBtn" aria-label="Open Wishlist">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge" id="wishBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openCartBtn" aria-label="Open Shopping Cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer hidden" id="mobileDrawer">
+      <a href="#home">Home</a>
+      <a href="#shop" data-scroll-shop>Shop</a>
+      <a href="#categories" data-scroll-shop>Categories</a>
+      <a href="#offers">Offers</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-eyebrow">New Season Editorial • 2026</span>
+        <h1>Modern Minimalist <span>Fashion</span> for You.</h1>
+        <p>প্রিমিয়াম পাঞ্জাবি, শার্ট, শাড়ি, কুর্তি ও এক্সেসরিজ — আসল ফ্যাশন কালেকশন এখন নগদ (Nagad) পেমেন্টে সারা দেশে হোম ডেলিভারি।</p>
+        <div class="hero-btns">
+          <a href="#shop" class="btn btn-primary" data-scroll-shop>Shop Now</a>
+          <a href="#offers" class="btn btn-outline-light">View Offers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRUST STRIP ==================== -->
+  <div class="trust-bar">
+    <div class="container trust-grid">
+      <div class="trust-item"><strong>ক্যাশলেস নিরাপদ পেমেন্ট</strong><span>নগদ (Nagad) ভেরিফায়েড</span></div>
+      <div class="trust-item"><strong>দ্রুত ডেলিভারি</strong><span>ঢাকা ৳70 • ঢাকার বাইরে ৳120</span></div>
+      <div class="trust-item"><strong>৭ দিনে এক্সচেঞ্জ</strong><span>সহজ সাইজ পরিবর্তন সুবিধা</span></div>
+      <div class="trust-item"><strong>২৪/৭ সাপোর্ট</strong><span>WhatsApp ও কল সহায়তা</span></div>
+    </div>
+  </div>
+
+  <!-- ==================== SHOP SECTION ==================== -->
+  <section id="shop" class="section">
+    <div class="container">
+      <div class="section-head" id="categories">
+        <p class="eyebrow">Curated Collection</p>
+        <h2>Shop Onzan Faision</h2>
+        <p>সার্চ করুন, ক্যাটাগরি বাছাই করুন এবং পছন্দের পোশাক অর্ডার করুন।</p>
+      </div>
+
+      <!-- Search, Category Pills & Sort -->
+      <div class="shop-controls">
+        <div class="filter-bar" id="filterBar" role="tablist">
+          <button type="button" class="filter-btn active" data-category="All">All</button>
+          <button type="button" class="filter-btn" data-category="Men">Men (পুরুষ)</button>
+          <button type="button" class="filter-btn" data-category="Women">Women (নারী)</button>
+          <button type="button" class="filter-btn" data-category="Accessories">Accessories (অ্যাক্সেসরিজ)</button>
+        </div>
+
+        <div class="search-sort-row">
+          <input type="search" id="searchInput" class="search-input" placeholder="সার্চ করুন... (e.g. Panjabi, Saree)" aria-label="Search products" />
+          <select id="sortSelect" class="sort-select" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== OFFERS BANNER ==================== -->
+  <section id="offers" class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="offer-banner">
+        <p class="eyebrow">Special Offer</p>
+        <h2 class="serif" style="font-size: clamp(1.6rem, 3.5vw, 2.3rem);">Flat 10% Off Your First Order</h2>
+        <p style="color: #D7D2C8; font-size: 0.9rem; max-width: 480px; margin: 0.45rem auto 0;">
+          কার্টে নিচের কুপন কোডটি ব্যবহার করলেই সাথে সাথে ১০% ডিসকাউন্ট পেয়ে যাবেন।
+        </p>
+        <div class="offer-code">ONZAN10</div>
+        <div>
+          <button type="button" class="btn btn-primary btn-sm" id="copyCouponBtn">Copy Coupon Code</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOMER REVIEWS ==================== -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Testimonials</p>
+        <h2>Customer Reviews</h2>
+        <p>আমাদের সম্মানিত কাস্টমারদের বাস্তব অভিজ্ঞতা</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div style="color:#D99B26; font-size:0.9rem; margin-bottom:0.4rem;">★★★★★</div>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.65rem;">"প্রিমিয়াম কটন পাঞ্জাবিটা অসাধারণ ছিল। কাপড়ের মান ও ফিটিং ছবির মতোই সুন্দর, ডেলিভারিও খুব দ্রুত পেয়েছি।"</p>
+          <strong style="font-size:0.84rem;">— রাফি আহমেদ, ঢাকা</strong>
+        </div>
+        <div class="review-card">
+          <div style="color:#D99B26; font-size:0.9rem; margin-bottom:0.4rem;">★★★★★</div>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.65rem;">"মসলিন শাড়িটি উপহারের জন্য নিয়েছিলাম। প্যাকেজিং ও কালার দুটোই দারুণ প্রিমিয়াম!"</p>
+          <strong style="font-size:0.84rem;">— সাদিয়া ইসলাম, চট্টগ্রাম</strong>
+        </div>
+        <div class="review-card">
+          <div style="color:#D99B26; font-size:0.9rem; margin-bottom:0.4rem;">★★★★★</div>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.65rem;">"নগদে পেমেন্ট করে TrxID দিয়ে অর্ডার করেছি, কয়েক মিনিটের মধ্যেই কনফার্মেশন পেয়েছি।"</p>
+          <strong style="font-size:0.84rem;">— তানভীর হাসান, সিলেট</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER ==================== -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="newsletter-box">
+        <p class="eyebrow">Stay Updated</p>
+        <h2 class="serif" style="font-size: 1.7rem;">Join Onzan Faision Newsletter</h2>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem;">নতুন কালেকশন ও ডিসকাউন্ট অফার সবার আগে পেতে ইমেইল দিয়ে যুক্ত হন।</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" class="form-input" placeholder="আপনার ইমেইল লিখুন..." required />
+          <button type="submit" class="btn btn-dark">Subscribe</button>
+        </form>
+        <div id="newsletterFeedback" class="feedback feedback-ok hidden" style="max-width:460px; margin:0.75rem auto 0;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="section contact-section">
+    <div class="container contact-grid">
+      <div>
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="serif" style="font-size: 1.95rem; margin-bottom: 0.65rem;">Contact Onzan Faision</h2>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+          অর্ডার, সাইজ গাইড বা ডেলিভারি সম্পর্কে যেকোনো তথ্য জানতে আমাদের সাথে যোগাযোগ করুন।
+        </p>
+        <div style="font-size: 0.9rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.75rem;">
+          <div><strong style="color: var(--dark);">Address:</strong> Dhaka, Bangladesh</div>
+          <div><strong style="color: var(--dark);">Nagad & WhatsApp:</strong> 01344336829</div>
+          <div><strong style="color: var(--dark);">Email:</strong> support@onzanfaision.com</div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="contactForm">
+          <div class="form-group">
+            <label class="form-label" for="contactName">Your Name (নাম) *</label>
+            <input type="text" id="contactName" class="form-input" placeholder="আপনার নাম" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactEmail">Phone or Email *</label>
+            <input type="text" id="contactEmail" class="form-input" placeholder="01XXXXXXXXX অথবা email@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactMsg">Message *</label>
+            <textarea id="contactMsg" rows="3" class="form-textarea" placeholder="আপনার মেসেজ লিখুন..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark btn-full">Send Message</button>
+          <div id="contactFeedback" class="feedback feedback-ok hidden"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="serif" style="font-size: 1.35rem; color: #fff; font-weight: 700;">
+            Onzan <span class="brand-accent">Faision</span>
+          </div>
+          <p style="font-size: 0.78rem; color: #9A958C; margin-top: 0.25rem;">Luxury minimalist fashion across Bangladesh.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#shop" data-scroll-shop>Shop</a>
+          <a href="#offers">Offers</a>
+          <a href="#contact">Contact</a>
+          <button type="button" id="openPrivacyBtn">Privacy Policy & Terms</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span id="yearNow"></span> Onzan Faision. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div class="cart-overlay hidden" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3 class="serif" style="font-size: 1.2rem;">Your Cart (<span id="cartDrawerCount">0</span>)</h3>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" class="form-input" placeholder="Coupon (ONZAN10)" style="padding: 0.5rem 0.75rem; font-size: 0.8rem;" />
+        <button type="button" class="btn btn-dark btn-sm" id="applyCouponBtn">Apply</button>
+      </div>
+      <div id="couponFeedback" class="hidden" style="font-size: 0.75rem; margin-bottom: 0.55rem; font-weight: 600;"></div>
+
+      <div class="summary-line"><span>Subtotal</span><span id="cartSubtotal">৳0</span></div>
+      <div class="summary-line hidden" id="cartDiscountRow" style="color: #166534;"><span>Discount (10%)</span><span id="cartDiscount">-৳0</span></div>
+      <div class="summary-total" style="margin-bottom: 0.75rem;"><span>Total</span><span id="cartTotal">৳0</span></div>
+
+      <button type="button" class="btn btn-primary btn-full" id="proceedCheckoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ==================== WISHLIST MODAL ==================== -->
+  <div class="overlay hidden" id="wishlistModal" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 class="serif" id="wishModalTitle" style="font-size: 1.2rem;">Saved Wishlist</h3>
+        <button type="button" class="close-btn" id="closeWishlistBtn" aria-label="Close Wishlist">&times;</button>
+      </div>
+      <div class="modal-body" id="wishlistItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK VIEW MODAL ==================== -->
+  <div class="overlay hidden" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="eyebrow" style="margin: 0;">Quick View</span>
+        <button type="button" class="close-btn" id="closeQvBtn" aria-label="Close Quick View">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="qv-grid">
+          <img id="qvImg" class="qv-img" src="" alt="" />
+          <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <p class="product-cat" id="qvCategory"></p>
+              <h3 class="serif" id="qvTitle" style="font-size: 1.45rem; margin: 0.2rem 0;"></h3>
+              <div class="rating-row" id="qvRating"></div>
+              <div class="price-row" style="margin: 0.55rem 0 0.7rem;">
+                <span class="price-now" id="qvPrice" style="font-size: 1.25rem; color: var(--gold-dark);"></span>
+                <span class="price-old" id="qvOldPrice"></span>
+              </div>
+              <p id="qvDesc" style="font-size: 0.86rem; color: var(--muted);"></p>
+
+              <div style="margin-top: 0.9rem;">
+                <span class="form-label">Select Size</span>
+                <div class="size-row" id="qvSizes">
+                  <button type="button" class="size-btn" data-size="S">S</button>
+                  <button type="button" class="size-btn active" data-size="M">M</button>
+                  <button type="button" class="size-btn" data-size="L">L</button>
+                  <button type="button" class="size-btn" data-size="XL">XL</button>
+                </div>
+              </div>
+
+              <div style="margin-top: 0.9rem;">
+                <span class="form-label">Quantity</span>
+                <div class="qty-box">
+                  <button type="button" id="qvQtyMinus">-</button>
+                  <span id="qvQtyVal">1</span>
+                  <button type="button" id="qvQtyPlus">+</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-dark btn-full" id="qvAddToCartBtn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div class="overlay hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" style="margin: 0;">Onzan Faision</p>
+          <h3 class="serif" id="checkoutTitle" style="font-size: 1.25rem;">Checkout & Nagad Payment</h3>
+        </div>
+        <button type="button" class="close-btn" id="closeCheckoutBtn" aria-label="Close Checkout">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="checkoutForm">
+          <div class="checkout-box">
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.75rem;">১. ডেলিভারি তথ্য (Delivery Info)</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="coName">Customer Name (নাম) *</label>
+                <input type="text" id="coName" class="form-input" placeholder="আপনার পুরো নাম" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="coPhone">Phone Number (মোবাইল নম্বর) *</label>
+                <input type="tel" id="coPhone" class="form-input" placeholder="01XXXXXXXXX" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="coAddress">Full Address (সম্পূর্ণ ঠিকানা) *</label>
+              <textarea id="coAddress" rows="2" class="form-textarea" placeholder="বাসা/গ্রাম, রোড, থানা, জেলা" required></textarea>
+            </div>
+            <span class="form-label">Delivery Area *</span>
+            <div class="radio-grid">
+              <label class="radio-card">
+                <span><input type="radio" name="deliveryArea" value="70" checked /> ঢাকার ভেতরে</span>
+                <span>৳70</span>
+              </label>
+              <label class="radio-card">
+                <span><input type="radio" name="deliveryArea" value="120" /> ঢাকার বাইরে</span>
+                <span>৳120</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-box">
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.55rem;">অর্ডার সামারি</h4>
+            <div id="coItemsList" style="font-size: 0.8rem; color: var(--muted); margin-bottom: 0.55rem;"></div>
+            <div class="summary-line"><span>Subtotal</span><span id="coSubtotal">৳0</span></div>
+            <div class="summary-line hidden" id="coDiscountRow" style="color: #166534;"><span>Coupon (ONZAN10)</span><span id="coDiscount">-৳0</span></div>
+            <div class="summary-line"><span>Delivery Charge</span><span id="coDelivery">৳70</span></div>
+            <div class="summary-total"><span>Total Payable</span><span id="coTotal" style="color: var(--gold-dark);">৳0</span></div>
+          </div>
+
+          <div class="nagad-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4 style="font-size: 0.92rem; color: var(--nagad-dark);">২. নগদ পেমেন্ট (Send Money)</h4>
+              <span style="background: var(--nagad); color:#fff; font-size:0.65rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:999px;">Personal</span>
+            </div>
+            <div class="nagad-number-card">
+              <div>
+                <div style="font-size: 0.7rem; color: var(--muted);">Nagad Personal Number:</div>
+                <div class="nagad-number">01344336829</div>
+              </div>
+              <button type="button" class="btn-nagad" id="copyNagadBtn">Copy Number</button>
+            </div>
+            <p style="font-size: 0.8rem; margin-bottom: 0.75rem;">
+              <strong>01344336829</strong> নম্বরে মোট <strong><span id="nagadPayAmount">৳0</span> Send Money</strong> করে নিচে আপনার নগদ নম্বর ও <strong>TrxID</strong> দিন।
+            </p>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="coSenderNagad">Sender Nagad Number *</label>
+                <input type="tel" id="coSenderNagad" class="form-input" placeholder="যে নম্বর থেকে পাঠিয়েছেন" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="coTrxId">Transaction ID (TrxID) *</label>
+                <input type="text" id="coTrxId" class="form-input" style="text-transform:uppercase;" placeholder="e.g., 72A9BC12" required />
+              </div>
+            </div>
+          </div>
+
+          <div id="checkoutError" class="feedback feedback-err hidden" style="margin-bottom:0.8rem;"></div>
+          <button type="submit" class="btn btn-dark btn-full">Confirm Order (অর্ডার কনফার্ম করুন)</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RECEIPT MODAL ==================== -->
+  <div class="overlay hidden" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="serif" id="receiptTitle" style="font-size: 1.2rem;">Order Confirmed!</h3>
+        <button type="button" class="close-btn" id="closeReceiptBtn" aria-label="Close Receipt">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center; margin-bottom:1rem;">
+          <div style="width:48px; height:48px; border-radius:50%; background:#E8F8EE; color:#16A34A; display:inline-flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:700; margin-bottom:0.4rem;">✓</div>
+          <p style="font-weight:700;">অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে!</p>
+          <p style="font-size:0.82rem; color:var(--muted);">Order ID: <strong id="receiptOrderId" style="color:var(--dark);"></strong></p>
+        </div>
+        <div class="checkout-box" id="receiptContent" style="font-size:0.82rem; line-height:1.6;"></div>
+        <div style="display:flex; flex-direction:column; gap:0.55rem;">
+          <a href="#" id="whatsappOrderLink" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full">Send Order on WhatsApp</a>
+          <button type="button" class="btn btn-outline btn-full" id="copyOrderBtn">Copy Order Summary</button>
+          <button type="button" class="btn btn-dark btn-full" id="doneReceiptBtn">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVACY POLICY & TERMS MODAL ==================== -->
+  <div class="overlay hidden" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 class="serif" id="privacyTitle" style="font-size: 1.2rem;">Privacy Policy & Terms</h3>
+        <button type="button" class="close-btn" id="closePrivacyBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" style="font-size:0.86rem; color:var(--muted); display:flex; flex-direction:column; gap:0.7rem;">
+        <p><strong style="color:var(--dark);">Onzan Faision</strong> respects your privacy. Name, phone number, address, and Nagad TrxID submitted during checkout are used only for order verification and delivery.</p>
+        <p>Exchanges are accepted within 7 days of delivery if items are unworn with original tags.</p>
+        <p>This website may display third-party advertising cookies/tags to support free services.</p>
+        <div style="text-align:right;"><button type="button" class="btn btn-dark btn-sm" id="okPrivacyBtn">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast hidden" id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+
+      var NAGAD_NUMBER = "01344336829";
+      var WHATSAPP_NUMBER = "8801344336829";
+      var VALID_COUPON = "ONZAN10";
+
+      var currentCategory = "All";
+      var searchQuery = "";
+      var sortBy = "featured";
+      var couponApplied = false;
+      var cart = [];
+      var wishlist = [];
+      var activeProduct = null;
+      var qvSize = "M";
+      var qvQty = 1;
+      var lastOrderText = "";
+      var toastTimer = null;
+
+      /* -------------------- 10 REAL FASHION PRODUCTS -------------------- */
+      var products = [
+        {
+          id: 1,
+          name: "Tailored Linen Overshirt",
+          category: "Men",
+          badge: "New",
+          sale: false,
+          price: 2850,
+          oldPrice: 3400,
+          rating: 4.9,
+          reviews: 42,
+          img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80",
+          desc: "Breathable tailored linen overshirt with minimalist collar and premium matte buttons."
+        },
+        {
+          id: 2,
+          name: "Premium Cotton Panjabi",
+          category: "Men",
+          badge: "Bestseller",
+          sale: true,
+          price: 2200,
+          oldPrice: 2750,
+          rating: 4.8,
+          reviews: 68,
+          img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80",
+          desc: "Soft 100% combed cotton Panjabi with clean minimalist placket for Eid and festive wear."
+        },
+        {
+          id: 3,
+          name: "Slim Fit Oxford Shirt",
+          category: "Men",
+          badge: "-15%",
+          sale: true,
+          price: 1950,
+          oldPrice: 2300,
+          rating: 4.7,
+          reviews: 31,
+          img: "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=700&q=80",
+          desc: "Crisp slim-fit Oxford button-down shirt tailored for office and smart-casual styling."
+        },
+        {
+          id: 4,
+          name: "Classic Polo T-Shirt",
+          category: "Men",
+          badge: "Popular",
+          sale: false,
+          price: 1250,
+          oldPrice: 1550,
+          rating: 4.8,
+          reviews: 54,
+          img: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=700&q=80",
+          desc: "Everyday breathable pique cotton polo with refined ribbed collar and clean silhouette."
+        },
+        {
+          id: 5,
+          name: "Embroidered Designer Kurti",
+          category: "Women",
+          badge: "New",
+          sale: false,
+          price: 2450,
+          oldPrice: 2950,
+          rating: 4.9,
+          reviews: 47,
+          img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
+          desc: "Graceful embroidered designer kurti made from soft breathable fabric with subtle detailing."
+        },
+        {
+          id: 6,
+          name: "Elegant Muslin Saree",
+          category: "Women",
+          badge: "Luxury",
+          sale: true,
+          price: 4500,
+          oldPrice: 5400,
+          rating: 5.0,
+          reviews: 39,
+          img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
+          desc: "Timeless sheer muslin saree with delicate golden woven borders for weddings and celebrations."
+        },
+        {
+          id: 7,
+          name: "Summer Floral Midi Dress",
+          category: "Women",
+          badge: "-20%",
+          sale: true,
+          price: 2600,
+          oldPrice: 3250,
+          rating: 4.8,
+          reviews: 28,
+          img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80",
+          desc: "Flowy floral midi dress designed for effortless comfort in warm summer weather."
+        },
+        {
+          id: 8,
+          name: "Minimalist Leather Watch",
+          category: "Accessories",
+          badge: "Limited",
+          sale: false,
+          price: 3200,
+          oldPrice: 3900,
+          rating: 4.9,
+          reviews: 36,
+          img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+          desc: "Clean minimalist analog watch paired with a genuine stitched leather strap."
+        },
+        {
+          id: 9,
+          name: "Classic Tote Handbag",
+          category: "Accessories",
+          badge: "Trending",
+          sale: true,
+          price: 2100,
+          oldPrice: 2600,
+          rating: 4.7,
+          reviews: 25,
+          img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+          desc: "Structured everyday tote bag with spacious interior and durable gold-tone hardware."
+        },
+        {
+          id: 10,
+          name: "Vintage Polarized Sunglasses",
+          category: "Accessories",
+          badge: "New",
+          sale: false,
+          price: 1150,
+          oldPrice: 1500,
+          rating: 4.8,
+          reviews: 44,
+          img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",
+          desc: "UV400 polarized vintage sunglasses offering sharp outdoor clarity and timeless style."
+        }
+      ];
+
+      /* -------------------- HELPERS -------------------- */
+      function formatBDT(num) {
+        return "৳" + Number(Math.round(num)).toLocaleString("en-IN");
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add("hidden");
+        }, 2400);
+      }
+
+      function copyText(text, msg, btn) {
+        var fallback = function () {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(fallback);
+        } else {
+          fallback();
+        }
+        if (btn) {
+          var orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        }
+        showToast(msg);
+      }
+
+      function getFilteredProducts() {
+        var list = products.filter(function (p) {
+          var matchCat = currentCategory === "All" || p.category === currentCategory;
+          var q = searchQuery.toLowerCase().trim();
+          var matchSearch = !q || p.name.toLowerCase().indexOf(q) !== -1 || p.category.toLowerCase().indexOf(q) !== -1;
+          return matchCat && matchSearch;
+        });
+
+        if (sortBy === "low") {
+          list.sort(function (a, b) { return a.price - b.price; });
+        } else if (sortBy === "high") {
+          list.sort(function (a, b) { return b.price - a.price; });
+        }
+        return list;
+      }
+
+      /* -------------------- RENDER PRODUCTS -------------------- */
+      function renderProducts() {
+        var grid = document.getElementById("productGrid");
+        var list = getFilteredProducts();
+
+        if (list.length === 0) {
+          grid.innerHTML =
+            '<div style="grid-column:1/-1; text-align:center; padding:3rem 1rem; color:var(--muted);">' +
+              'কোনো প্রোডাক্ট পাওয়া যায়নি। অন্য কিছু লিখে সার্চ করুন।' +
+            '</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (p) {
+          var isSaved = wishlist.indexOf(p.id) !== -1;
+          return (
+            '<article class="product-card">' +
+              '<div class="product-media">' +
+                '<span class="product-badge' + (p.sale ? ' sale' : '') + '">' + p.badge + '</span>' +
+                '<button type="button" class="wish-toggle' + (isSaved ? ' saved' : '') + '" data-wish="' + p.id + '" aria-label="Toggle Wishlist">' +
+                  (isSaved ? '♥' : '♡') +
+                '</button>' +
+                '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy" onerror="this.style.display=\'none\'; this.nextElementSibling.classList.remove(\'hidden\');" />' +
+                '<div class="product-fallback hidden">' + p.name + '</div>' +
+              '</div>' +
+              '<div class="product-body">' +
+                '<div>' +
+                  '<div class="product-cat">' + p.category + '</div>' +
+                  '<h3 class="product-title">' + p.name + '</h3>' +
+                  '<div class="rating-row">★★★★★ <span>(' + p.reviews + ')</span></div>' +
+                '</div>' +
+                '<div class="price-row">' +
+                  '<span class="price-now">' + formatBDT(p.price) + '</span>' +
+                  '<span class="price-old">' + formatBDT(p.oldPrice) + '</span>' +
+                '</div>' +
+                '<div class="product-actions">' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-qv="' + p.id + '">Quick View</button>' +
+                  '<button type="button" class="btn btn-dark btn-sm" data-add="' + p.id + '">Add to Cart</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("productGrid").addEventListener("click", function (e) {
+        var qvBtn = e.target.closest("[data-qv]");
+        var addBtn = e.target.closest("[data-add]");
+        var wishBtn = e.target.closest("[data-wish]");
+
+        if (wishBtn) {
+          toggleWishlist(parseInt(wishBtn.getAttribute("data-wish"), 10));
+        } else if (qvBtn) {
+          openQuickView(parseInt(qvBtn.getAttribute("data-qv"), 10));
+        } else if (addBtn) {
+          addToCart(parseInt(addBtn.getAttribute("data-add"), 10), "M", 1);
+        }
+      });
+
+      /* -------------------- FILTER, SEARCH & SORT -------------------- */
+      var filterBar = document.getElementById("filterBar");
+      function setCategory(cat) {
+        currentCategory = cat;
+        filterBar.querySelectorAll(".filter-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-category") === cat);
+        });
+        renderProducts();
+      }
+
+      filterBar.addEventListener("click", function (e) {
+        var btn = e.target.closest(".filter-btn");
+        if (btn) setCategory(btn.getAttribute("data-category"));
+      });
+
+      document.getElementById("searchInput").addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById("sortSelect").addEventListener("change", function (e) {
+        sortBy = e.target.value;
+        renderProducts();
+      });
+
+      /* -------------------- NAVIGATION -------------------- */
+      var mobileDrawer = document.getElementById("mobileDrawer");
+      document.getElementById("mobileMenuBtn").addEventListener("click", function () {
+        mobileDrawer.classList.toggle("hidden");
+      });
+
+      document.querySelectorAll("[data-scroll-shop]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          mobileDrawer.classList.add("hidden");
+          setCategory("All");
+          document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { mobileDrawer.classList.add("hidden"); });
+      });
+
+      document.getElementById("copyCouponBtn").addEventListener("click", function () {
+        copyText(VALID_COUPON, "Coupon ONZAN10 copied!", this);
+      });
+
+      /* -------------------- WISHLIST -------------------- */
+      var wishlistModal = document.getElementById("wishlistModal");
+
+      function toggleWishlist(id) {
+        var idx = wishlist.indexOf(id);
+        if (idx === -1) {
+          wishlist.push(id);
+          showToast("Added to Wishlist!");
+        } else {
+          wishlist.splice(idx, 1);
+          showToast("Removed from Wishlist");
+        }
+        document.getElementById("wishBadge").textContent = wishlist.length;
+        renderProducts();
+        renderWishlistModal();
+      }
+
+      function renderWishlistModal() {
+        var box = document.getElementById("wishlistItemsContainer");
+        if (wishlist.length === 0) {
+          box.innerHTML = '<p style="text-align:center; padding:2rem; color:var(--muted); font-size:0.9rem;">আপনার Wishlist এখন খালি। পছন্দের পোশাকে ♥ চাপুন।</p>';
+          return;
+        }
+        box.innerHTML = wishlist.map(function (id) {
+          var p = products.find(function (item) { return item.id === id; });
+          if (!p) return "";
+          return (
+            '<div class="cart-item" style="margin-bottom:0.6rem;">' +
+              '<img src="' + p.img + '" alt="' + p.name + '" class="cart-thumb" />' +
+              '<div class="cart-info">' +
+                '<div class="cart-title">' + p.name + '</div>' +
+                '<div class="cart-meta">' + formatBDT(p.price) + '</div>' +
+                '<div class="cart-controls">' +
+                  '<button type="button" class="btn btn-dark btn-sm" data-move-wish="' + p.id + '">Move to Cart</button>' +
+                  '<button type="button" style="font-size:0.75rem; color:var(--danger); font-weight:600;" data-rem-wish="' + p.id + '">Remove</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("wishlistItemsContainer").addEventListener("click", function (e) {
+        var moveBtn = e.target.closest("[data-move-wish]");
+        var remBtn = e.target.closest("[data-rem-wish]");
+        if (moveBtn) {
+          var id = parseInt(moveBtn.getAttribute("data-move-wish"), 10);
+          addToCart(id, "M", 1);
+          toggleWishlist(id);
+        } else if (remBtn) {
+          toggleWishlist(parseInt(remBtn.getAttribute("data-rem-wish"), 10));
+        }
+      });
+
+      document.getElementById("openWishlistBtn").addEventListener("click", function () {
+        renderWishlistModal();
+        wishlistModal.classList.remove("hidden");
+      });
+      document.getElementById("closeWishlistBtn").addEventListener("click", function () {
+        wishlistModal.classList.add("hidden");
+      });
+      wishlistModal.addEventListener("click", function (e) {
+        if (e.target === wishlistModal) wishlistModal.classList.add("hidden");
+      });
+
+      /* -------------------- CART & COUPON -------------------- */
+      function getCartTotals() {
+        var subtotal = cart.reduce(function (s, item) { return s + (item.price * item.qty); }, 0);
+        var discount = couponApplied ? Math.round(subtotal * 0.1) : 0;
+        return { subtotal: subtotal, discount: discount, total: subtotal - discount };
+      }
+
+      function addToCart(id, size, qty) {
+        var p = products.find(function (item) { return item.id === id; });
+        if (!p) return;
+        var existing = cart.find(function (item) { return item.id === id && item.size === size; });
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, size: size, qty: qty });
+        }
+        updateCartUI();
+        showToast(p.name + " (" + size + ") added to cart!");
+      }
+
+      function updateCartUI() {
+        var count = cart.reduce(function (s, item) { return s + item.qty; }, 0);
+        var totals = getCartTotals();
+
+        document.getElementById("cartBadge").textContent = count;
+        document.getElementById("cartDrawerCount").textContent = count;
+        document.getElementById("cartSubtotal").textContent = formatBDT(totals.subtotal);
+        document.getElementById("cartDiscountRow").classList.toggle("hidden", !couponApplied || totals.discount === 0);
+        document.getElementById("cartDiscount").textContent = "-" + formatBDT(totals.discount);
+        document.getElementById("cartTotal").textContent = formatBDT(totals.total);
+
+        var container = document.getElementById("cartItemsContainer");
+        if (cart.length === 0) {
+          container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:var(--muted);">Your cart is empty.</div>';
+          return;
+        }
+
+        container.innerHTML = cart.map(function (item, idx) {
+          return (
+            '<div class="cart-item">' +
+              '<img src="' + item.img + '" alt="' + item.name + '" class="cart-thumb" />' +
+              '<div class="cart-info">' +
+                '<div class="cart-title">' + item.name + '</div>' +
+                '<div class="cart-meta">Size: ' + item.size + ' • ' + formatBDT(item.price) + '</div>' +
+                '<div class="cart-controls">' +
+                  '<div class="qty-box">' +
+                    '<button type="button" data-dec="' + idx + '">-</button>' +
+                    '<span>' + item.qty + '</span>' +
+                    '<button type="button" data-inc="' + idx + '">+</button>' +
+                  '</div>' +
+                  '<button type="button" style="font-size:0.74rem; color:var(--danger); font-weight:600;" data-rem="' + idx + '">Remove</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("cartItemsContainer").addEventListener("click", function (e) {
+        var dec = e.target.closest("[data-dec]");
+        var inc = e.target.closest("[data-inc]");
+        var rem = e.target.closest("[data-rem]");
+        if (dec) {
+          var i = parseInt(dec.getAttribute("data-dec"), 10);
+          cart[i].qty -= 1;
+          if (cart[i].qty <= 0) cart.splice(i, 1);
+          updateCartUI();
+        } else if (inc) {
+          cart[parseInt(inc.getAttribute("data-inc"), 10)].qty += 1;
+          updateCartUI();
+        } else if (rem) {
+          cart.splice(parseInt(rem.getAttribute("data-rem"), 10), 1);
+          updateCartUI();
+        }
+      });
+
+      document.getElementById("applyCouponBtn").addEventListener("click", function () {
+        var code = document.getElementById("couponInput").value.trim().toUpperCase();
+        var fb = document.getElementById("couponFeedback");
+        fb.classList.remove("hidden");
+        if (code === VALID_COUPON) {
+          couponApplied = true;
+          fb.style.color = "#166534";
+          fb.textContent = "ONZAN10 applied! 10% discount added.";
+          showToast("Coupon ONZAN10 applied!");
+        } else {
+          couponApplied = false;
+          fb.style.color = "#B42318";
+          fb.textContent = "Invalid coupon code. Try ONZAN10.";
+        }
+        updateCartUI();
+      });
+
+      var cartDrawer = document.getElementById("cartDrawer");
+      var cartOverlay = document.getElementById("cartOverlay");
+      function openCart() {
+        cartOverlay.classList.remove("hidden");
+        cartDrawer.classList.add("open");
+      }
+      function closeCart() {
+        cartOverlay.classList.add("hidden");
+        cartDrawer.classList.remove("open");
+      }
+      document.getElementById("openCartBtn").addEventListener("click", openCart);
+      document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+      cartOverlay.addEventListener("click", closeCart);
+
+      /* -------------------- QUICK VIEW -------------------- */
+      var qvModal = document.getElementById("quickViewModal");
+      function openQuickView(id) {
+        var p = products.find(function (item) { return item.id === id; });
+        if (!p) return;
+        activeProduct = p;
+        qvSize = "M";
+        qvQty = 1;
+
+        document.getElementById("qvImg").src = p.img;
+        document.getElementById("qvImg").alt = p.name;
+        document.getElementById("qvCategory").textContent = p.category + " • " + p.badge;
+        document.getElementById("qvTitle").textContent = p.name;
+        document.getElementById("qvRating").innerHTML = "★★★★★ <span>" + p.rating + " (" + p.reviews + " reviews)</span>";
+        document.getElementById("qvPrice").textContent = formatBDT(p.price);
+        document.getElementById("qvOldPrice").textContent = formatBDT(p.oldPrice);
+        document.getElementById("qvDesc").textContent = p.desc;
+        document.getElementById("qvQtyVal").textContent = qvQty;
+        document.querySelectorAll("#qvSizes .size-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-size") === qvSize);
+        });
+        qvModal.classList.remove("hidden");
+      }
+      function closeQuickView() { qvModal.classList.add("hidden"); }
+
+      document.getElementById("qvSizes").addEventListener("click", function (e) {
+        var btn = e.target.closest(".size-btn");
+        if (!btn) return;
+        qvSize = btn.getAttribute("data-size");
+        document.querySelectorAll("#qvSizes .size-btn").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+      });
+      document.getElementById("qvQtyMinus").addEventListener("click", function () {
+        if (qvQty > 1) { qvQty--; document.getElementById("qvQtyVal").textContent = qvQty; }
+      });
+      document.getElementById("qvQtyPlus").addEventListener("click", function () {
+        qvQty++; document.getElementById("qvQtyVal").textContent = qvQty;
+      });
+      document.getElementById("qvAddToCartBtn").addEventListener("click", function () {
+        if (!activeProduct) return;
+        addToCart(activeProduct.id, qvSize, qvQty);
+        closeQuickView();
+        openCart();
+      });
+      document.getElementById("closeQvBtn").addEventListener("click", closeQuickView);
+      qvModal.addEventListener("click", function (e) {
+        if (e.target === qvModal) closeQuickView();
+      });
+
+      /* -------------------- CHECKOUT & NAGAD -------------------- */
+      var checkoutModal = document.getElementById("checkoutModal");
+      var checkoutErr = document.getElementById("checkoutError");
+
+      function getDeliveryCharge() {
+        var checked = document.querySelector('input[name="deliveryArea"]:checked');
+        return checked ? parseInt(checked.value, 10) : 70;
+      }
+
+      function updateCheckoutTotals() {
+        var totals = getCartTotals();
+        var delivery = getDeliveryCharge();
+        var payable = totals.total + delivery;
+
+        document.getElementById("coItemsList").innerHTML = cart.map(function (item) {
+          return '<div style="display:flex; justify-content:space-between; margin-bottom:0.2rem;">' +
+            '<span>' + item.name + ' (' + item.size + ') × ' + item.qty + '</span>' +
+            '<span style="color:var(--dark); font-weight:600;">' + formatBDT(item.price * item.qty) + '</span>' +
+          '</div>';
+        }).join("");
+
+        document.getElementById("coSubtotal").textContent = formatBDT(totals.subtotal);
+        document.getElementById("coDiscountRow").classList.toggle("hidden", !couponApplied || totals.discount === 0);
+        document.getElementById("coDiscount").textContent = "-" + formatBDT(totals.discount);
+        document.getElementById("coDelivery").textContent = formatBDT(delivery);
+        document.getElementById("coTotal").textContent = formatBDT(payable);
+        document.getElementById("nagadPayAmount").textContent = formatBDT(payable);
+      }
+
+      document.getElementById("proceedCheckoutBtn").addEventListener("click", function () {
+        if (cart.length === 0) {
+          showToast("আগে কার্টে অন্তত ১টি প্রোডাক্ট যোগ করুন।");
+          return;
+        }
+        checkoutErr.classList.add("hidden");
+        closeCart();
+        updateCheckoutTotals();
+        checkoutModal.classList.remove("hidden");
+      });
+
+      document.getElementById("closeCheckoutBtn").addEventListener("click", function () {
+        checkoutModal.classList.add("hidden");
+      });
+      checkoutModal.addEventListener("click", function (e) {
+        if (e.target === checkoutModal) checkoutModal.classList.add("hidden");
+      });
+
+      document.querySelectorAll('input[name="deliveryArea"]').forEach(function (r) {
+        r.addEventListener("change", updateCheckoutTotals);
+      });
+
+      document.getElementById("copyNagadBtn").addEventListener("click", function () {
+        copyText(NAGAD_NUMBER, "নগদ নম্বর 01344336829 কপি হয়েছে!", this);
+      });
+
+      var receiptModal = document.getElementById("receiptModal");
+      document.getElementById("checkoutForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        checkoutErr.classList.add("hidden");
+
+        var name = document.getElementById("coName").value.trim();
+        var phone = document.getElementById("coPhone").value.trim();
+        var address = document.getElementById("coAddress").value.trim();
+        var sender = document.getElementById("coSenderNagad").value.trim();
+        var trx = document.getElementById("coTrxId").value.trim().toUpperCase();
+
+        if (!name || phone.length < 10 || !address || sender.length < 10 || trx.length < 5) {
+          checkoutErr.textContent = "অনুগ্রহ করে সব তথ্য ও সঠিক নগদ TrxID পূরণ করুন।";
+          checkoutErr.classList.remove("hidden");
+          return;
+        }
+
+        var totals = getCartTotals();
+        var delivery = getDeliveryCharge();
+        var payable = totals.total + delivery;
+        var areaText = delivery === 70 ? "ঢাকার ভেতরে (৳70)" : "ঢাকার বাইরে (৳120)";
+        var orderId = "OF-" + Math.floor(100000 + Math.random() * 900000);
+
+        var itemsText = cart.map(function (i) {
+          return "• " + i.name + " (" + i.size + ") × " + i.qty + " = " + formatBDT(i.price * i.qty);
+        }).join("\n");
+
+        lastOrderText =
+          "Onzan Faision — New Order\n" +
+          "Order ID: " + orderId + "\n" +
+          "Name: " + name + "\n" +
+          "Phone: " + phone + "\n" +
+          "Address: " + address + "\n" +
+          "Delivery: " + areaText + "\n\n" +
+          "Items:\n" + itemsText + "\n\n" +
+          "Total Paid: " + formatBDT(payable) + "\n" +
+          "Nagad To: " + NAGAD_NUMBER + "\n" +
+          "Sender Nagad: " + sender + "\n" +
+          "TrxID: " + trx;
+
+        document.getElementById("receiptOrderId").textContent = orderId;
+        document.getElementById("receiptContent").innerHTML =
+          "<div><strong>নাম:</strong> " + name + "</div>" +
+          "<div><strong>মোবাইল:</strong> " + phone + "</div>" +
+          "<div><strong>ঠিকানা:</strong> " + address + "</div>" +
+          "<div><strong>ডেলিভারি:</strong> " + areaText + "</div>" +
+          "<hr style='border:none; border-top:1px solid var(--border); margin:0.5rem 0;' />" +
+          "<div><strong>মোট টাকা:</strong> " + formatBDT(payable) + "</div>" +
+          "<div><strong>নগদ প্রেরক:</strong> " + sender + "</div>" +
+          "<div><strong>TrxID:</strong> <span style='color:var(--nagad-dark); font-weight:700;'>" + trx + "</span></div>";
+
+        document.getElementById("whatsappOrderLink").href =
+          "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lastOrderText);
+
+        cart = [];
+        couponApplied = false;
+        updateCartUI();
+        e.target.reset();
+        checkoutModal.classList.add("hidden");
+        receiptModal.classList.remove("hidden");
+        showToast("অর্ডার কনফার্ম হয়েছে!");
+      });
+
+      document.getElementById("copyOrderBtn").addEventListener("click", function () {
+        copyText(lastOrderText, "অর্ডার সামারি কপি হয়েছে!", this);
+      });
+      document.getElementById("closeReceiptBtn").addEventListener("click", function () { receiptModal.classList.add("hidden"); });
+      document.getElementById("doneReceiptBtn").addEventListener("click", function () { receiptModal.classList.add("hidden"); });
+      receiptModal.addEventListener("click", function (e) {
+        if (e.target === receiptModal) receiptModal.classList.add("hidden");
+      });
+
+      /* -------------------- FORMS & PRIVACY -------------------- */
+      document.getElementById("newsletterForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var fb = document.getElementById("newsletterFeedback");
+        fb.textContent = "ধন্যবাদ! আপনি সফলভাবে Newsletter-এ যুক্ত হয়েছেন।";
+        fb.classList.remove("hidden");
+        e.target.reset();
+        showToast("Subscribed!");
+      });
+
+      document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var fb = document.getElementById("contactFeedback");
+        fb.textContent = "ধন্যবাদ! আপনার মেসেজটি পাঠানো হয়েছে।";
+        fb.classList.remove("hidden");
+        e.target.reset();
+        showToast("Message sent!");
+      });
+
+      var privacyModal = document.getElementById("privacyModal");
+      document.getElementById("openPrivacyBtn").addEventListener("click", function () { privacyModal.classList.remove("hidden"); });
+      document.getElementById("closePrivacyBtn").addEventListener("click", function () { privacyModal.classList.add("hidden"); });
+      document.getElementById("okPrivacyBtn").addEventListener("click", function () { privacyModal.classList.add("hidden"); });
+      privacyModal.addEventListener("click", function (e) {
+        if (e.target === privacyModal) privacyModal.classList.add("hidden");
+      });
+
+      /* -------------------- INIT -------------------- */
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
